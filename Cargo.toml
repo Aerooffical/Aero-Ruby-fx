@@ -1,0 +1,26 @@
+# Aero Ruby: EffectCraft WebAssembly effect plug-ins.
+#
+# Every effect is its own crate under crates/, named `r-<kebab-name>`, and builds to
+# `r_<snake_name>.wasm`. `package.py` builds the whole workspace for wasm32-unknown-unknown and
+# collects the r_*.wasm files into dist/Aero-Ruby/.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Aero"]
+publish = false
+
+[workspace.dependencies]
+aero-ruby-common = { path = "crates/common" }
+
+# Plug-ins run in EffectCraft's sandbox with no imports, so panics must abort (no unwinding
+# machinery) and the binaries are kept small.
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+codegen-units = 1

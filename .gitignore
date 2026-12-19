@@ -24,6 +24,9 @@ rustc-ice-*.txt
 # Packaged Wasm distribution output
 /dist
 
+# Local reference clone of EffectCraft (never committed)
+/_reference/
+
 # Python cache
 __pycache__/
 *.py[cod]

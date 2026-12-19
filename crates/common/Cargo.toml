@@ -1,0 +1,20 @@
+[package]
+name = "aero-ruby-common"
+description = "Shared ABI plumbing and pixel helpers for the Aero Ruby EffectCraft plug-ins (WebAssembly ABI 1)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+# A plain library: each effect crate is the cdylib and exports the `ec_*` symbols itself through
+# `declare_effect!`, so nothing depends on how the linker treats exports from a dependency.
+[lib]
+
+[features]
+# Helpers for the effect crates' unit tests (manifest validation, test frames). Enabled only through
+# dev-dependencies, so it never reaches a wasm build.
+test-support = ["dep:serde_json"]
+
+[dependencies]
+serde_json = { version = "1", optional = true }
