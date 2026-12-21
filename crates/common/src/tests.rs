@@ -99,6 +99,15 @@ fn noise_is_deterministic_bounded_and_varies_with_time() {
 }
 
 #[test]
+fn displacement_grid_reproduces_a_linear_field() {
+    let grid = DisplacementGrid::build(30, 20, 4, |x, y| [x, 2.0 * y]);
+    for (x, y) in [(0.0, 0.0), (7.5, 3.25), (29.0, 19.0), (13.0, 11.0)] {
+        let [gx, gy] = grid.at(x, y);
+        assert!((gx - x).abs() < 1e-4 && (gy - 2.0 * y).abs() < 1e-4, "({x}, {y})");
+    }
+}
+
+#[test]
 fn params_read_in_order_and_default_to_zero_when_short() {
     let values = [3.0, 1.0, 2.0, 10.0, 20.0];
     let mut params = Params::new(&values);

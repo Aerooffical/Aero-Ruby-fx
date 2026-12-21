@@ -40,6 +40,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "r-flicker"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-warp-bubble"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-warp-chroma"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-warp-waves"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"

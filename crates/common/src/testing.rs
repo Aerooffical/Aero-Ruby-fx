@@ -132,6 +132,28 @@ pub fn gradient(width: usize, height: usize) -> Vec<Pixel> {
     pixels
 }
 
+/// An opaque grey ramp from black on the left to white on the right (constant down each column).
+pub fn ramp_x(width: usize, height: usize) -> Vec<Pixel> {
+    let mut pixels = Vec::with_capacity(width * height);
+    for _ in 0..height {
+        for x in 0..width {
+            let v = x as f32 / (width - 1) as f32;
+            pixels.push([v, v, v, 1.0]);
+        }
+    }
+    pixels
+}
+
+/// An opaque grey ramp from black at the top to white at the bottom (constant along each row).
+pub fn ramp_y(width: usize, height: usize) -> Vec<Pixel> {
+    let mut pixels = Vec::with_capacity(width * height);
+    for y in 0..height {
+        let v = y as f32 / (height - 1) as f32;
+        pixels.extend(std::iter::repeat_n([v, v, v, 1.0], width));
+    }
+    pixels
+}
+
 /// A `width` x `height` buffer of one pixel.
 pub fn solid(width: usize, height: usize, pixel: Pixel) -> Vec<Pixel> {
     vec![pixel; width * height]

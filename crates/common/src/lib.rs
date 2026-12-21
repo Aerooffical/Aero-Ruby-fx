@@ -30,6 +30,7 @@ use std::cell::RefCell;
 
 pub mod blur;
 pub mod color;
+pub mod grid;
 pub mod hash;
 pub mod math;
 pub mod noise;
@@ -42,6 +43,7 @@ pub mod wave;
 
 pub use blur::{box_blur_pixels, box_blur_plane};
 pub use color::{ALPHA_EPSILON, blend_add, blend_screen, hsv_to_rgb, luma, premultiply, rgb_to_hsv, screen_light, unpremultiply};
+pub use grid::DisplacementGrid;
 pub use hash::{frame_key, hash_combine, hash_coords, hash_f32, hash_u32};
 pub use math::{fract, lerp, lerp_pixel, smoothstep};
 pub use noise::{fbm2, fbm2_animated, value_noise2};
