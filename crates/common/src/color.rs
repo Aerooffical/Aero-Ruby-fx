@@ -67,8 +67,10 @@ pub fn hsv_to_rgb(hsv: [f32; 3]) -> [f32; 3] {
 }
 
 fn screen_channel(dst: f32, src: f32) -> f32 {
-    // Monotonic for destination values above 1 (32 bpc): never darker than the destination.
-    dst + src - dst.clamp(0.0, 1.0) * src
+    // `dst + src * (1 - dst)`: the same as `1 - (1 - dst)(1 - src)`, but adding a non-negative
+    // term means rounding can never leave the result below `dst`. A destination above 1 (32 bpc)
+    // is treated as 1 inside the product, so it is never darkened either.
+    dst + src * (1.0 - dst.clamp(0.0, 1.0))
 }
 
 /// Screen blend of straight RGB: `1 - (1 - dst)(1 - src)`, with `src` limited to `0..=1`.
@@ -82,8 +84,35 @@ pub fn blend_add(dst: [f32; 3], src: [f32; 3]) -> [f32; 3] {
     [dst[0] + src[0], dst[1] + src[1], dst[2] + src[2]]
 }
 
-/// Screens a layer of light (straight RGB, `0..=1`) over a premultiplied pixel. The light also
-/// brightens the alpha (by its strongest channel), so glows reach past the edge of the layer.
+/// How strongly a pixel counts as a highlight, from 0 (luma at or below `threshold`) to 1 (white).
+pub fn highlight_gain(pixel: Pixel, threshold: f32) -> f32 {
+    let Some(rgb) = unpremultiply(pixel) else {
+        return 0.0;
+    };
+    ((luma(rgb) - threshold) / (1.0 - threshold).max(1e-3)).clamp(0.0, 1.0)
+}
+
+/// The light a highlight emits: its straight colour scaled by [`highlight_gain`] and by its alpha
+/// (a half-transparent highlight emits half as much).
+pub fn highlight_light(pixel: Pixel, threshold: f32) -> [f32; 3] {
+    let gain = highlight_gain(pixel, threshold);
+    if gain <= 0.0 {
+        return [0.0; 3];
+    }
+    let Some(rgb) = unpremultiply(pixel) else {
+        return [0.0; 3];
+    };
+    let weight = gain * pixel[3];
+    [rgb[0] * weight, rgb[1] * weight, rgb[2] * weight]
+}
+
+/// Screens a layer of light (premultiplied RGB, `0..=1`) over a premultiplied pixel.
+///
+/// The light layer has alpha equal to its strongest channel, so its straight colour is the light
+/// divided by that alpha. Working the W3C compositing formula for the Screen blend through with
+/// that layer gives `dst + light - dst * light` for the premultiplied result, so no per-pixel
+/// unpremultiply is needed. The light also brightens the alpha, so glows reach past the edge of
+/// the layer.
 pub fn screen_light(dst: Pixel, light: [f32; 3]) -> Pixel {
     let light = light.map(|c| c.clamp(0.0, 1.0));
     let light_alpha = light[0].max(light[1]).max(light[2]);

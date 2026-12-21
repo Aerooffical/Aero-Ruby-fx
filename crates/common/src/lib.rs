@@ -35,6 +35,7 @@ pub mod hash;
 pub mod math;
 pub mod noise;
 pub mod sample;
+pub mod scale;
 #[cfg(test)]
 mod tests;
 #[cfg(feature = "test-support")]
@@ -42,12 +43,13 @@ pub mod testing;
 pub mod wave;
 
 pub use blur::{box_blur_pixels, box_blur_plane};
-pub use color::{ALPHA_EPSILON, blend_add, blend_screen, hsv_to_rgb, luma, premultiply, rgb_to_hsv, screen_light, unpremultiply};
+pub use color::{ALPHA_EPSILON, blend_add, blend_screen, highlight_gain, highlight_light, hsv_to_rgb, luma, premultiply, rgb_to_hsv, screen_light, unpremultiply};
 pub use grid::DisplacementGrid;
 pub use hash::{frame_key, hash_combine, hash_coords, hash_f32, hash_u32};
 pub use math::{fract, lerp, lerp_pixel, smoothstep};
 pub use noise::{fbm2, fbm2_animated, value_noise2};
-pub use sample::{EdgeMode, sample_bilinear_rgba};
+pub use sample::{EdgeMode, sample_bilinear_rgba, sample_bilinear_zero};
+pub use scale::{downsample_half, half, sample_half};
 pub use wave::SinTable;
 
 /// The vendor written into every manifest's `author`.

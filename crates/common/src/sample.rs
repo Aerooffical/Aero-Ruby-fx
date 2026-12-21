@@ -37,6 +37,25 @@ impl EdgeMode {
     }
 }
 
+/// Like [`sample_bilinear_rgba`], but everything outside the buffer is transparent black: for
+/// light that must not be smeared in from beyond the frame.
+pub fn sample_bilinear_zero(pixels: &[Pixel], width: usize, height: usize, x: f32, y: f32) -> Pixel {
+    if width == 0 || height == 0 || pixels.len() < width * height {
+        return [0.0; 4];
+    }
+    let x = x.clamp(-1.0e6, 1.0e6);
+    let y = y.clamp(-1.0e6, 1.0e6);
+    let (floor_x, floor_y) = (x.floor(), y.floor());
+    let (tx, ty) = (x - floor_x, y - floor_y);
+    let (x0, y0) = (floor_x as i32, floor_y as i32);
+    let tap = |ix: i32, iy: i32| -> Pixel {
+        if ix < 0 || iy < 0 || ix >= width as i32 || iy >= height as i32 { [0.0; 4] } else { pixels[iy as usize * width + ix as usize] }
+    };
+    let top = lerp_pixel(tap(x0, y0), tap(x0 + 1, y0), tx);
+    let bottom = lerp_pixel(tap(x0, y0 + 1), tap(x0 + 1, y0 + 1), tx);
+    lerp_pixel(top, bottom, ty)
+}
+
 /// Bilinearly samples `pixels` (`width * height`, row-major) at (`x`, `y`), where whole numbers
 /// are pixel centres. Premultiplied values interpolate correctly as they are.
 pub fn sample_bilinear_rgba(pixels: &[Pixel], width: usize, height: usize, x: f32, y: f32, mode: EdgeMode) -> Pixel {

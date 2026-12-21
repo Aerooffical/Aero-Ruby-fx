@@ -40,7 +40,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "r-blur-chroma"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
 name = "r-flicker"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-glint"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-rack-defocus"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-rays"
 version = "0.1.0"
 dependencies = [
  "aero-ruby-common",
