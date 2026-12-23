@@ -25,7 +25,7 @@ const PUSH_PER_AMPLITUDE: f32 = 0.1;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_warp_bubble",
-  "name": "R_WarpBubble",
+  "name": "r_warpbubble",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -108,7 +108,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_warp_bubble", "R_WarpBubble", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_warp_bubble", "r_warpbubble", FLAT_PARAMS as usize);
     }
 
     #[test]

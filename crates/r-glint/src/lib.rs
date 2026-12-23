@@ -28,7 +28,7 @@ const CHROMA_SPREAD: f32 = 0.6;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_glint",
-  "name": "R_Glint",
+  "name": "r_glint",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -160,7 +160,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_glint", "R_Glint", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_glint", "r_glint", FLAT_PARAMS as usize);
     }
 
     #[test]

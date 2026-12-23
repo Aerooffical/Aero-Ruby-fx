@@ -17,7 +17,7 @@ const PASSES: usize = 2;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_blur_chroma",
-  "name": "R_BlurChroma",
+  "name": "r_blurchroma",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -97,7 +97,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_blur_chroma", "R_BlurChroma", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_blur_chroma", "r_blurchroma", FLAT_PARAMS as usize);
     }
 
     #[test]

@@ -30,7 +30,7 @@ const HALF_RES_RADIUS: f32 = 8.0;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_rack_defocus",
-  "name": "R_RackDefocus",
+  "name": "r_rackdefocus",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -187,7 +187,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_rack_defocus", "R_RackDefocus", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_rack_defocus", "r_rackdefocus", FLAT_PARAMS as usize);
     }
 
     #[test]

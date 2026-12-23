@@ -1,0 +1,17 @@
+[package]
+name = "r-emboss-shiny"
+description = "r_embossshiny: a lit relief from the image with a Phong highlight (Aero Ruby EffectCraft plug-in)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+aero-ruby-common.workspace = true
+
+[dev-dependencies]
+aero-ruby-common = { workspace = true, features = ["test-support"] }

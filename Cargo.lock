@@ -47,6 +47,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "r-digital-damage"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-dissolve-distort"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-emboss-shiny"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-film-roll"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
 name = "r-flicker"
 version = "0.1.0"
 dependencies = [
@@ -61,6 +89,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "r-halftone"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-heavenlyrays"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-pixel-sort"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
 name = "r-rack-defocus"
 version = "0.1.0"
 dependencies = [
@@ -69,6 +118,13 @@ dependencies = [
 
 [[package]]
 name = "r-rays"
+version = "0.1.0"
+dependencies = [
+ "aero-ruby-common",
+]
+
+[[package]]
+name = "r-scanlines"
 version = "0.1.0"
 dependencies = [
  "aero-ruby-common",

@@ -23,7 +23,7 @@ const TAPS: usize = 28;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_rays",
-  "name": "R_Rays",
+  "name": "r_rays",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -133,7 +133,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_rays", "R_Rays", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_rays", "r_rays", FLAT_PARAMS as usize);
     }
 
     #[test]

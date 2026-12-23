@@ -12,7 +12,7 @@ const FLAT_PARAMS: i32 = 9;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_warp_chroma",
-  "name": "R_WarpChroma",
+  "name": "r_warpchroma",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -134,7 +134,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_warp_chroma", "R_WarpChroma", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_warp_chroma", "r_warpchroma", FLAT_PARAMS as usize);
     }
 
     #[test]

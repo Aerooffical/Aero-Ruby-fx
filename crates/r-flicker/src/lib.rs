@@ -27,7 +27,7 @@ const COLOR_SALT: u32 = 0x0043_4f4c;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_flicker",
-  "name": "R_Flicker",
+  "name": "r_flicker",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -140,7 +140,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_flicker", "R_Flicker", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_flicker", "r_flicker", FLAT_PARAMS as usize);
     }
 
     #[test]

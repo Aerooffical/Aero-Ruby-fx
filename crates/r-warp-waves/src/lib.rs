@@ -17,7 +17,7 @@ const DISPERSION_CYCLES: f32 = 0.05;
 const MANIFEST: &str = r#"{
   "api": 1,
   "id": "com.aero.ruby.r_warp_waves",
-  "name": "R_WarpWaves",
+  "name": "r_warpwaves",
   "category": "Ruby",
   "version": "0.1.0",
   "author": "Aero",
@@ -101,7 +101,7 @@ mod tests {
 
     #[test]
     fn manifest_follows_the_conventions() {
-        check_manifest(MANIFEST, "r_warp_waves", "R_WarpWaves", FLAT_PARAMS as usize);
+        check_manifest(MANIFEST, "r_warp_waves", "r_warpwaves", FLAT_PARAMS as usize);
     }
 
     #[test]

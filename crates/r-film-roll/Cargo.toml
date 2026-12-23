@@ -1,0 +1,17 @@
+[package]
+name = "r-film-roll"
+description = "r_filmroll: a film roll transition with directional blur and an exposure flash (Aero Ruby EffectCraft plug-in)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+aero-ruby-common.workspace = true
+
+[dev-dependencies]
+aero-ruby-common = { workspace = true, features = ["test-support"] }
